@@ -2,131 +2,821 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080810">
-<title>HOSSEIN LAK | NEON MAFIA</title>
-<meta name="description" content="وب‌سایت رسمی حسین لک؛ شنیدن و دانلود شش آهنگ.">
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080810;color:#fff;
-  font-family:Tahoma,Arial,sans-serif;
-   text-align:center;
-   }
-   header{
-    padding:35px 15px;
-     background:linear-gradient(135deg,#080810,#26000c,#001b38);
-      border-bottom:2px solid #ff1744;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08070d">
+  <meta name="description" content="وب‌سایت رسمی حسین لک؛ صدای زاگرس، شنیدن و دانلود آهنگ‌ها و رزرو جشن.">
+  <title>HOSSEIN LAK | صدای زاگرس</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --bg: #08070d;
+      --panel: #100d18;
+      --pink: #ff187b;
+      --cyan: #39e7ff;
+      --gold: #d8bd7d;
+      --white: #f8f4ff;
+      --muted: #aaa2b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 8% 35%, #3d092c55, transparent 35%),
+        radial-gradient(ellipse at 95% 75%, #071b4555, transparent 35%),
+        var(--bg);
+      color: var(--white);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      background: #08070df0;
+      border-bottom: 1px solid #ff187b55;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar {
+      min-height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: Arial, sans-serif;
+      font-weight: 900;
+      font-size: clamp(23px, 4vw, 38px);
+      direction: ltr;
+      white-space: nowrap;
+      text-shadow: 0 0 22px #ff187b66;
+    }
+
+    .logo span {
+      color: var(--pink);
+    }
+
+    .instagram {
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+      border-radius: 17px;
+      padding: 13px 20px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .instagram:hover {
+      background: var(--cyan);
+      color: #08070d;
+      box-shadow: 0 0 25px #39e7ff66;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 38px;
+      padding: 17px 10px;
+      border-top: 1px solid #ffffff13;
+    }
+
+    nav a {
+      color: #ddd5e5;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 55px;
+      padding-bottom: 75px;
+    }
+
+    .poster-frame {
+      padding: 9px;
+      border: 1px solid var(--gold);
+      border-radius: 28px;
+      box-shadow:
+        0 0 35px #ff187b25,
+        0 0 65px #39e7ff12;
+      position: relative;
+    }
+
+    .poster-frame img {
+      display: block;
+      width: 100%;
+      max-height: 650px;
+      object-fit: contain;
+      border-radius: 20px;
+    }
+
+    .poster-caption {
+      text-align: center;
+      color: var(--gold);
+      padding-top: 12px;
+      font-size: 13px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      letter-spacing: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 90px);
+      font-weight: 900;
+      line-height: 1.4;
+      text-shadow: 0 0 28px #ff187b77;
+    }
+
+    .hero h2 {
+      color: var(--gold);
+      font-size: clamp(22px, 4vw, 34px);
+      font-weight: 500;
+      margin-bottom: 25px;
+    }
+
+    .hero p {
+      color: #c4bdce;
+      line-height: 2.5;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 58px;
+      padding: 12px 25px;
+      border-radius: 16px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, #ff187b, #8316b5);
+      border: 1px solid #ff5ca0;
+      box-shadow: 0 0 25px #ff187b35;
+    }
+
+    .btn-outline {
+      border: 2px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      filter: brightness(1.2);
+    }
+
+    /* DIVIDER */
+
+    .section-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pink), var(--cyan), transparent);
+      margin: 10px 0 65px;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-heading .english {
+      color: var(--cyan);
+      letter-spacing: 5px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      direction: ltr;
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(27px, 5vw, 40px);
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      margin-top: 12px;
+      line-height: 2;
+    }
+
+    /* MUSIC */
+
+    #music {
+      padding-bottom: 85px;
+    }
+
+    .music-count {
+      display: inline-block;
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      border-radius: 14px;
+      padding: 10px 22px;
+      margin-top: 18px;
+    }
+
+    #songList {
+      display: grid;
+      gap: 25px;
+    }
+
+    .song-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 115px 1fr;
+      gap: 22px;
+      align-items: center;
+      background: linear-gradient(115deg, #15101e, #0c0b13);
+      border: 1px solid #9e4cba88;
+      border-right: 5px solid var(--cyan);
+      border-radius: 25px;
+      padding: 22px;
+      box-shadow: 0 10px 35px #0005;
+      transition: .3s;
+      overflow: hidden;
+    }
+
+    .song-card:nth-child(even) {
+      border-color: #ff187b88;
+      border-right-color: var(--pink);
+    }
+
+    .song-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 35px #ff187b20;
+    }
+
+    .song-poster {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+    }
+
+    .song-info {
+      min-width: 0;
+    }
+
+    .song-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .song-number {
+      color: var(--pink);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .song-brand {
+      color: #75dce8;
+      font-size: 11px;
+      letter-spacing: 2px;
+      direction: ltr;
+    }
+
+    .song-info h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .song-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    audio {
+      width: 100%;
+      height: 43px;
+      accent-color: var(--pink);
+    }
+
+    .download {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 12px;
+      transition: .3s;
+    }
+
+    .download:hover {
+      color: var(--cyan);
+    }
+
+    .loading {
+      color: var(--cyan);
+      text-align: center;
+      padding: 40px 10px;
+    }
+
+    .error {
+      color: #ff829e;
+      text-align: center;
+      line-height: 2;
+      padding: 30px 10px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      padding: 65px 0;
+      border-top: 1px solid #ffffff12;
+      border-bottom: 1px solid #ffffff12;
+      background: #ffffff04;
+    }
+
+    .about-box {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .about-box p {
+      color: #c5bdcf;
+      line-height: 2.6;
+      font-size: 16px;
+    }
+
+    /* BOOKING */
+
+    .booking {
+      padding: 80px 0;
+      text-align: center;
+    }
+
+    .booking-card {
+      border: 1px solid #39e7ff66;
+      background: linear-gradient(130deg, #13101c, #100b19);
+      border-radius: 28px;
+      padding: 40px 20px;
+      box-shadow: 0 0 40px #39e7ff12;
+    }
+
+    .booking-card p {
+      color: var(--muted);
+      line-height: 2.3;
+      margin: 15px auto 25px;
+      max-width: 650px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid #ff187b55;
+      padding: 30px 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.5;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 760px) {
+      .topbar {
+        min-height: 75px;
       }
-      h1{
-       font-size:clamp(27px,7vw,48px);
-        color:#fff;text-shadow:0 0 12px #ff1744,0 0 25px #168bff;
-         letter-spacing:2px;margin:5px;
-         }
-         header p{color:#54c9ff;letter-spacing:4px}
-         .poster{
-          width:min(85%,330px);margin:25px auto;
-           border-radius:18px;
-            border:2px solid #168bff;
-             box-shadow:0 0 25px #168bff66;
-              display:block;
-              }
-              h2{color:#ff315d;margin-top:30px}
-              .songs{
-               width:min(92%,650px);margin:auto;padding:10px;
-               }
-               .song{
-                background:linear-gradient(135deg,#151521,#101c30);
-                 border:1px solid #ff1744;
-                  border-radius:15px;
-                   padding:18px;margin:16px 0;
-                    box-shadow:0 0 12px #ff174433;
-                    }
-                    .song h3{color:#58caff;margin:0 0 14px}
-                    audio{width:100%;height:42px}
-                    .download{
-                     display:inline-block;margin-top:13px;
-                      padding:10px 22px;border-radius:8px;
-                       background:#ff1744;color:white;
-                        text-decoration:none;font-weight:bold;
-                        }
-                        footer{
-                         margin-top:35px;padding:25px 10px;
-                          border-top:1px solid #168bff;
-                           color:#54c9ff;font-size:14px;
-                           }
-                           </style>
-                           </head>
-                           <body>
 
-                           <header>
-                           <h1>HOSSEIN LAK</h1>
-                           <p>NEON MAFIA</p>
-                           </header>
+      .instagram {
+        padding: 10px 13px;
+        font-size: 13px;
+      }
 
-                           <img class="poster"
-                           src="images/hossein-lak-poster.webp"
-                           alt="پوستر حسین لک">
+      nav {
+        gap: 25px;
+        font-size: 14px;
+      }
 
-                           <h2>آهنگ‌های حسین لک</h2>
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding-top: 35px;
+      }
 
-                           <main class="songs">
+      .hero-text {
+        order: 1;
+        text-align: center;
+      }
 
-                           <div class="song">
-                           <h3>چش ونی</h3>
-                           <audio controls preload="none">
-                           <source src="audio/chesh-vani.mp3" type="audio/mpeg">
-                           </audio>
-                           <a class="download" href="audio/chesh-vani.mp3" download>دانلود آهنگ</a>
-                           </div>
+      .hero .eyebrow {
+        text-align: center;
+        letter-spacing: 3px;
+      }
 
-                           <div class="song">
-                           <h3>گاهی دوره</h3>
-                           <audio controls preload="none">
-                           <source src="audio/gahi-dore.mp3" type="audio/mpeg">
-                           </audio>
-                           <a class="download" href="audio/gahi-dore.mp3" download>دانلود آهنگ</a>
-                           </div>
+      .hero-actions {
+        justify-content: center;
+      }
 
-                           <div class="song">
-                           <h3>خنت خنت</h3>
-                           <audio controls preload="none">
-                           <source src="audio/khent-khent.mp3" type="audio/mpeg">
-                           </audio>
-                           <a class="download" href="audio/khent-khent.mp3" download>دانلود آهنگ</a>
-                           </div>
+      .poster-frame {
+        width: min(100%, 460px);
+        margin: auto;
+      }
 
-                           <div class="song">
-                           <h3>لرستانی</h3>
-                           <audio controls preload="none">
-                           <source src="audio/lorestani.mp3" type="audio/mpeg">
-                           </audio>
-                           <a class="download" href="audio/lorestani.mp3" download>دانلود آهنگ</a>
-                           </div>
+      .song-card {
+        grid-template-columns: 90px 1fr;
+        gap: 13px;
+        padding: 14px;
+      }
 
-                           <div class="song">
-                           <h3>ندونم سیچه</h3>
-                           <audio controls preload="none">
-                           <source src="audio/nadonam-siche.mp3" type="audio/mpeg">
-                           </audio>
-                           <a class="download" href="audio/nadonam-siche.mp3" download>دانلود آهنگ</a>
-                           </div>
+      .song-poster {
+        height: 125px;
+      }
 
-                           <div class="song">
-                           <h3>سنگین چوغا</h3>
-                           <audio controls preload="none">
-                           <source src="audio/sangin-choqa.mp3" type="audio/mpeg">
-                           </audio>
-                           <a class="download" href="audio/sangin-choqa.mp3" download>دانلود آهنگ</a>
-                           </div>
+      .song-info h3 {
+        font-size: 17px;
+      }
 
-                           </main>
+      .song-brand {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
 
-                           <footer>
-                           سازنده : « تیم فنی مهندسی دویستی »
-                           </footer>
+      .song-number {
+        font-size: 17px;
+      }
+    }
 
-                           </body>
-                           </html>
-                           
+    @media (max-width: 390px) {
+      .song-card {
+        grid-template-columns: 1fr;
+      }
+
+      .song-poster {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container topbar">
+      <a class="instagram"
+         href="https://instagram.com/hosseinlak.official"
+         target="_blank" rel="noopener">
+        ↗ اینستاگرام
+      </a>
+
+      <a class="logo" href="#home">
+        <span>HOSSEIN</span> LAK
+      </a>
+    </div>
+
+    <nav>
+      <a href="#music">آهنگ‌ها</a>
+      <a href="#booking">رزرو جشن</a>
+      <a href="#about">درباره حسین لک</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="container hero" id="home">
+
+      <div class="hero-text">
+        <div class="eyebrow">
+          THE VOICE OF ZAGROS · OFFICIAL
+        </div>
+
+        <h1>حسین لک</h1>
+        <h2>خواننده موسیقی لری</h2>
+
+        <p>
+          صدای زاگرس، روایت نغمه‌های لری.
+          آهنگ‌های حسین لک را اینجا با کیفیت مناسب بشنو
+          و در صورت تمایل دریافت کن.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#music">
+            ▶ شنیدن آهنگ‌ها
+          </a>
+
+          <a class="btn btn-outline"
+             href="https://instagram.com/hosseinlak.official"
+             target="_blank" rel="noopener">
+            اینستاگرام
+          </a>
+        </div>
+      </div>
+
+      <div class="poster-frame">
+        <img
+          src="images/IMG_20261214_002533_173.png"
+          alt="پوستر رسمی حسین لک"
+          onerror="this.alt='پوستر بارگذاری نشد؛ مسیر عکس را بررسی کنید.'"
+        >
+        <div class="poster-caption">
+          HOSSEIN LAK · OFFICIAL POSTER
+        </div>
+      </div>
+
+    </section>
+
+    <div class="container section-line"></div>
+
+    <!-- MUSIC -->
+    <section class="container" id="music">
+
+      <div class="section-heading">
+        <div class="english">SINGLES · MUSIC PLAYER</div>
+        <h2>تک‌آهنگ‌ها</h2>
+        <p>
+          آهنگ‌های حسین لک؛ هر قطعه با پخش‌کننده و دانلود مستقل.
+        </p>
+        <div class="music-count" id="musicCount">
+          در حال دریافت آهنگ‌ها...
+        </div>
+      </div>
+
+      <div id="songList">
+        <div class="loading">در حال بارگذاری آهنگ‌ها...</div>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+      <div class="container about-box">
+        <div class="section-heading">
+          <div class="english">ABOUT THE ARTIST</div>
+          <h2>درباره حسین لک</h2>
+        </div>
+
+        <p>
+          حسین لک، خواننده موسیقی لری؛
+          صدایی از زاگرس و روایتگر نغمه‌های محلی.
+          در این وب‌سایت می‌توانید آثار موسیقی را بشنوید
+          و آهنگ‌های مورد علاقه خود را دریافت کنید.
+        </p>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section class="container booking" id="booking">
+      <div class="booking-card">
+        <div class="section-heading">
+          <div class="english">EVENT · BOOKING</div>
+          <h2>رزرو جشن و مراسم</h2>
+        </div>
+
+        <p>
+          برای هماهنگی اجرا و رزرو مراسم،
+          از طریق صفحه رسمی اینستاگرام ارتباط برقرار کنید.
+        </p>
+
+        <a class="btn btn-primary"
+           href="https://instagram.com/hosseinlak.official"
+           target="_blank" rel="noopener">
+          ارتباط و رزرو
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="logo">
+      <span>HOSSEIN</span> LAK
+    </div>
+
+    <p>
+      تمام حقوق این وب‌سایت محفوظ است.
+    </p>
+
+    <strong>
+      سازنده : « تیم فنی مهندسی دویستی »
+    </strong>
+  </footer>
+
+  <script>
+    const OWNER = "HosseinLak130002";
+    const REPO = "Hossein_Lak";
+    const BRANCH = "main";
+
+    const AUDIO_API =
+      `https://api.github.com/repos/${OWNER}/${REPO}/contents/audio?ref=${BRANCH}`;
+
+    const POSTER =
+      "images/IMG_20261214_002533_173.png";
+
+    const titles = {
+      "chesh-vani": "چش ونی",
+      "gahi-dore": "گاهی دوره",
+      "khent-khent": "خنت خنت",
+      "lorestani": "لرستانی",
+      "nadonam-siche": "ندونم سیچه",
+      "sangin-choqa": "سنگین چوغا"
+    };
+
+    const preferredOrder = [
+      "chesh-vani.mp3",
+      "gahi-dore.mp3",
+      "khent-khent.mp3",
+      "lorestani.mp3",
+      "nadonam-siche.mp3",
+      "sangin-choqa.mp3"
+    ];
+
+    function getTitle(filename) {
+      const key = filename
+        .replace(/\.mp3$/i, "")
+        .toLowerCase();
+
+      return titles[key] ||
+        key.replace(/[-_]/g, " ");
+    }
+
+    function makeSongCard(file, index) {
+      const url = file.download_url;
+      const title = getTitle(file.name);
+
+      const card = document.createElement("article");
+      card.className = "song-card";
+
+      const poster = document.createElement("img");
+      poster.className = "song-poster";
+      poster.src = POSTER;
+      poster.alt = "پوستر حسین لک";
+      poster.loading = "lazy";
+
+      const info = document.createElement("div");
+      info.className = "song-info";
+
+      const top = document.createElement("div");
+      top.className = "song-top";
+
+      const number = document.createElement("span");
+      number.className = "song-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+
+      const brand = document.createElement("span");
+      brand.className = "song-brand";
+      brand.textContent = "LORI MUSIC / HOSSEIN LAK";
+
+      top.append(number, brand);
+
+      const heading = document.createElement("h3");
+      heading.textContent = title;
+
+      const meta = document.createElement("div");
+      meta.className = "song-meta";
+      meta.textContent = "حسین لک · در حال آماده‌سازی";
+
+      const player = document.createElement("audio");
+      player.controls = true;
+      player.preload = "none";
+      player.src = url;
+
+      player.addEventListener("loadedmetadata", () => {
+        const seconds = Math.floor(player.duration);
+        const minutes = Math.floor(seconds / 60);
+        const remaining = seconds % 60;
+
+        meta.textContent =
+          `حسین لک · مدت: ${minutes}:${String(remaining).padStart(2, "0")}`;
+      });
+
+      const download = document.createElement("a");
+      download.className = "download";
+      download.href = url;
+      download.download = file.name;
+      download.textContent = "↓ دانلود این آهنگ";
+
+      info.append(top, heading, meta, player, download);
+      card.append(poster, info);
+
+      return card;
+    }
+
+    async function loadSongs() {
+      const list = document.getElementById("songList");
+      const count = document.getElementById("musicCount");
+
+      try {
+        const response = await fetch(AUDIO_API);
+
+        if (!response.ok) {
+          throw new Error("GitHub API response error");
+        }
+
+        const files = await response.json();
+
+        const songs = files.filter(file =>
+          file.type === "file" &&
+          file.name.toLowerCase().endsWith(".mp3")
+        );
+
+        songs.sort((a, b) => {
+          const ai = preferredOrder.indexOf(a.name.toLowerCase());
+          const bi = preferredOrder.indexOf(b.name.toLowerCase());
+
+          if (ai !== -1 && bi !== -1) return ai - bi;
+          if (ai !== -1) return -1;
+          if (bi !== -1) return 1;
+
+          return a.name.localeCompare(b.name);
+        });
+
+        list.innerHTML = "";
+
+        if (songs.length === 0) {
+          list.innerHTML =
+            '<div class="error">هنوز آهنگی در پوشه audio پیدا نشد.</div>';
+
+          count.textContent = "۰ آهنگ";
+          return;
+        }
+
+        songs.forEach((song, index) => {
+          list.appendChild(makeSongCard(song, index));
+        });
+
+        count.textContent = `${songs.length} آهنگ`;
+
+      } catch (error) {
+        console.error(error);
+
+        count.textContent = "خطا در دریافت آهنگ‌ها";
+
+        list.innerHTML =
+          '<div class="error">' +
+          'دریافت فهرست آهنگ‌ها با مشکل روبه‌رو شد.' +
+          '<br>اتصال اینترنت یا دسترسی مخزن GitHub را بررسی کنید.' +
+          '</div>';
+      }
+    }
+
+    loadSongs();
+  </script>
+
+</body>
+ </html>
+ 
